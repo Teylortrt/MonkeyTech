@@ -1,0 +1,72 @@
+.btn-laranja {
+  background-color: #f97316;
+  border-color: #f97316;
+  color: white;
+}
+
+.btn-laranja:hover {
+  background-color: #ea580c;
+  border-color: #ea580c;
+}
+
+.footer-monkey{
+  background-color: #0b0b0b;
+  color: #a3a3a3;
+}
+
+.footer-monkey .brad-title{
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.5px;}
+
+  .footer-monkey .brad-title span{
+    color: #f95700;
+  }
+
+  .footer-monkey .brand-sub {
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8e8e8e;
+}
+
+.footer-monkey .footer-desc {
+  max-width: 310px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.footer-monkey .footer-heading {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.9rem;
+}
+
+.footer-monkey .footer-link {
+  color: #9e9e9e;
+  text-decoration: none;
+  font-size: 0.9rem;
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  transition: color 0.2s ease;
+}
+
+.footer-monkey .footer-link:hover {
+  color: #ffffff;
+}
+
+.footer-monkey .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.8rem;
+  color: #7d7d7d;
+}
+
+.icon-monkey{
+  width: 50px;
+  height: 50px; 
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
