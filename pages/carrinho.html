@@ -42,27 +42,22 @@
         </p>
         <hr>
         <!-- ÁREA DOS PRODUTOS -->
-        <div class="row" class="col-md-8">
+        <div class="row g-4">
+          <div class="col-lg-8">
             <h5>Seus produtos</h5>
-            <p class="text-secondary">
-                Seus produtos aparecerão aqui.
-            </p>
-        </div>
-
-        <div class="col-md-4">
+            <div id="itensCarrinho" class="d-grid gap-3"></div>
+          </div>
+          <div class="col-lg-4">
             <h5>Resumo do pedido</h5>
-            <p class="text-secondary">
-                O resumo da sua compra aparecerá aqui
-            </p>
             <div class="mt-3">
-                <h5>Resumo do pedido</h5>
                 <p>subtotal: R$<span id="subtotal">0,00</span></p>
-                <p>Frete: R$ <span id="frete">0,00</span></p>
+                <p>Frete: R$ <span id="frete">15,00</span></p>
 
                 <hr>
 
                 <h5>Total: R$ <span id="total">0,00</span></h5>
             </div>
+          </div>
         </div>
     </div>
 
@@ -99,9 +94,45 @@
         </div>
 
     </div>
-    <a href="entrega.html" class="btn btn-laranja" style="margin-left: 50px;">
-        Finalizar pagamento
-    </a>
+    <div class="container pb-5 d-flex justify-content-end">
+        <a id="finalizarCompra" href="entrega.html" class="btn btn-laranja px-4">Finalizar compra</a>
+    </div>
+
+    <script>
+        const cartKey = 'monkeytechCarrinho';
+        let cart = JSON.parse(localStorage.getItem(cartKey) || '[]');
+        const money = value => value.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+        function renderCart() {
+            const container = document.getElementById('itensCarrinho');
+            container.innerHTML = '';
+            cart.forEach((item, index) => {
+                const row = document.createElement('div');
+                row.className = 'card bg-dark text-white border-secondary p-3';
+                row.innerHTML = `<div class="d-flex align-items-center gap-3"><img src="../${item.image}" alt="" width="72" height="72" style="object-fit:contain"><div class="flex-grow-1"><strong>${item.name}</strong><div class="text-secondary">R$ ${money(item.price)}</div></div><button class="btn btn-sm btn-outline-light" data-delta="-1" data-index="${index}">−</button><span>${item.quantity}</span><button class="btn btn-sm btn-outline-light" data-delta="1" data-index="${index}">+</button><button class="btn btn-sm btn-outline-danger" data-remove="${index}">Remover</button></div>`;
+                container.appendChild(row);
+            });
+            if (!cart.length) container.innerHTML = '<p class="text-secondary">Seu carrinho está vazio. <a href="../index.html" class="text-warning">Voltar à loja</a></p>';
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const shipping = subtotal ? 15 : 0;
+            document.getElementById('subtotal').textContent = money(subtotal);
+            document.getElementById('frete').textContent = money(shipping);
+            document.getElementById('total').textContent = money(subtotal + shipping);
+            document.getElementById('finalizarCompra').classList.toggle('disabled', !cart.length);
+        }
+        document.getElementById('itensCarrinho').addEventListener('click', event => {
+            const remove = event.target.closest('[data-remove]');
+            const delta = event.target.closest('[data-delta]');
+            if (remove) cart.splice(Number(remove.dataset.remove), 1);
+            if (delta) {
+                const i = Number(delta.dataset.index);
+                cart[i].quantity += Number(delta.dataset.delta);
+                if (cart[i].quantity < 1) cart.splice(i, 1);
+            }
+            localStorage.setItem(cartKey, JSON.stringify(cart));
+            renderCart();
+        });
+        renderCart();
+    </script>
 
     <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js">
