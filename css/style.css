@@ -70,3 +70,75 @@
   margin-right: 5px;
 }
 
+
+/* ===== TEMA ESCURO ===== */
+
+body.dark {
+    background-color: #222222 !important;
+    color: #eeeeee;
+}
+
+/* Navbar */
+body.dark .navbar.bg-white {
+    background-color: #2d2d2d !important;
+}
+
+body.dark .navbar-brand,
+body.dark .nav-link {
+    color: #eeeeee !important;
+}
+
+/* Cards */
+body.dark .card,
+body.dark .card-footer.bg-white {
+    background-color: #2d2d2d !important;
+    color: #eeeeee;
+}
+
+/* Textos */
+body.dark .text-dark {
+    color: #eeeeee !important;
+}
+
+body.dark .text-muted {
+    color: #aaaaaa !important;
+}
+
+/* Seção de desconto */
+body.dark #desconto .p-4 {
+    background-color: #333333 !important;
+}
+
+/* Formulário */
+body.dark .form-control {
+    background-color: #3b3b3b;
+    color: white;
+    border-color: #555555;
+}
+
+body.dark .form-control::placeholder {
+    color: #bbbbbb;
+}
+
+/* Carrinho */
+body.dark .modal-content {
+    background-color: #2d2d2d;
+    color: white;
+}
+
+body.dark .btn-outline-dark {
+    color: white;
+    border-color: white;
+}
+
+/* Transição */
+body,
+body .card,
+body .navbar {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Texto do botão no tema escuro */
+body.dark .btn-laranja {
+    color: white !important;
+}
